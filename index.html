@@ -121,6 +121,9 @@ radial-gradient(620px 420px at 0 100%,light-dark(#bcd6f6,#1f4a3a),transparent 75
 .focus{gap:14px}.focus h2{font-size:27px;font-weight:400;letter-spacing:-.03em}
 .focus::before{background:radial-gradient(circle 210px at 50% 34%,color-mix(in srgb,var(--ac) 82%,transparent) 0 16%,color-mix(in srgb,var(--halo) 62%,transparent) 52%,transparent 100%),radial-gradient(420px 300px at 0 100%,light-dark(#bcd6f6,#1f4a3a),transparent 75%)!important}
 .sun{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.hero.live::before{display:none}
+.wrapseg .seg{flex-wrap:wrap}
+.pv{position:relative;isolation:isolate;overflow:hidden;width:100%;height:200px;border-radius:22px;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:radial-gradient(circle at 50% 50%,var(--sun) 0 60px,var(--halo) 90px,transparent 150px)}
+.pv .glass{padding:7px 15px;border-radius:18px;font-size:14px;font-weight:500}
 .orbit{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;align-items:center;height:clamp(186px,52vw,260px);max-width:460px;width:100%;margin-inline:auto}
 .rb{width:60px;height:60px;border-radius:50%!important;padding:0!important;font-size:29px;font-weight:300;line-height:1;text-align:center;transition:transform .12s}.rb:active{transform:scale(.92)}
 .num{text-align:center;color:#0f1011;line-height:1}.num span{font-size:14px;font-weight:500;display:block}
@@ -296,7 +299,7 @@ train:'M3 12h18M7 6v12M17 6v12',programs:'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',pro
 check:'M5 13l5 5L20 7',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',up:'M12 19V6M6 12l6-6 6 6',down:'M12 5v13M6 12l6 6 6-6',more:'M5 12h.01M12 12h.01M19 12h.01',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',play:'M8 5l11 7-11 7z',copy:'M9 9h11v11H9zM5 15V4h11',back:'M15 5l-7 7 7 7',stop:'M7 7h10v10H7z'}))I[k]=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${k==='more'?3.5:2.2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 /* ───────── Хранилище: localStorage + копия в IndexedDB ───────── */
 const KEY='podhod.v1';
-const fresh=()=>({v:1,ts:0,ex:[],prog:[],act:null,log:[],cur:null,body:[],set:{rest:120,auto:true,snd:true,bar:20,plates:[25,20,15,10,5,2.5,1.25],goal:3,backup:0,look:'auto',hue:'auto'}});
+const fresh=()=>({v:1,ts:0,ex:[],prog:[],act:null,log:[],cur:null,body:[],set:{rest:120,auto:true,snd:true,bar:20,plates:[25,20,15,10,5,2.5,1.25],goal:3,backup:0,look:'auto',hue:'auto',mov:'both'}});
 /* Приводит любые внешние данные к ожидаемой форме */
 function norm(o){const s=fresh(),A=x=>Array.isArray(x)?x.filter(y=>y&&typeof y==='object'):[],S1=(x,d='')=>typeof x==='string'?x:x==null?d:String(x),N=x=>x==null||x===''||!isFinite(+x)?null:+x;
  if(!o||typeof o!=='object')return s;s.ts=N(o.ts)||0;
@@ -308,7 +311,7 @@ function norm(o){const s=fresh(),A=x=>Array.isArray(x)?x.filter(y=>y&&typeof y==
  if(o.cur&&o.cur.items)s.cur={...w(o.cur),edit:!!o.cur.edit,xi:N(o.cur.xi)||0,si:N(o.cur.si)||0,re:N(o.cur.re),rt:N(o.cur.rt),sw:N(o.cur.sw)};
  s.act=s.prog.some(p=>p.id===o.act)?o.act:s.prog[0]?.id||null;
  s.body=A(o.body).map(b=>({t:N(b.t),w:N(b.w)})).filter(b=>b.t&&b.w).sort((a,b)=>a.t-b.t);
- const t=o.set||{};s.set={rest:N(t.rest)??120,auto:t.auto!==false,snd:t.snd!==false,bar:N(t.bar)??20,goal:Math.max(1,Math.min(7,N(t.goal)||3)),backup:N(t.backup)||0,look:['light','dark'].includes(t.look)?t.look:'auto',hue:['sunset','lime','aurora'].includes(t.hue)?t.hue:'auto',plates:(Array.isArray(t.plates)?t.plates.map(N).filter(x=>x>0):s.set.plates).sort((a,b)=>b-a)};
+ const t=o.set||{};s.set={rest:N(t.rest)??120,auto:t.auto!==false,snd:t.snd!==false,bar:N(t.bar)??20,goal:Math.max(1,Math.min(7,N(t.goal)||3)),backup:N(t.backup)||0,look:['light','dark'].includes(t.look)?t.look:'auto',hue:['sunset','lime','aurora'].includes(t.hue)?t.hue:'auto',mov:['breath','flow','wave'].includes(t.mov)?t.mov:'both',plates:(Array.isArray(t.plates)?t.plates.map(N).filter(x=>x>0):s.set.plates).sort((a,b)=>b-a)};
  return s}
 let S=fresh(),demo=false,saveBad=false,rev=0,EX=new Map(),idb=null;
 const ui={tab:'train',per:91,sub:'over',ex:null,met:null,prog:null,view:null,q:'',mus:''};
@@ -396,6 +399,8 @@ function demoState(){const s=fresh(),p=fromTpl(TPL[1]),now=Date.now();let sd=7;c
    Одно солнце на всё приложение: холст переезжает в текущий блок [data-sun], поэтому перерисовка экрана не сбивает движение.
    to — насыщенность 0…1, к которой солнце плавно идёт. hit() — волна от касания. */
 const PAL={sunset:[['#ffc7a0','#ff9558','#f76f26','#f25514'],['#cfdcff','#cbb6ff','#c48dff']],lime:[['#a3b86a','#a9c43c','#cbe63f','#f0ff7d'],['#cfe6c0','#b9dc7a','#cfe84a']],aurora:[['#b5d0ff','#9aa6ff','#b77df8','#ff6fae'],['#cdeaff','#bfc4ff','#ffb3dc']]};
+/* Движение: [дыхание, течение красок, волны]. В настройках выбирает человек, переход между ними плавный */
+const MOV={both:[1,1,0],breath:[1.9,0,0],flow:[0,1.1,0],wave:[.6,0,1]};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),mixH=(a,b,k)=>{const x=rgb(a),y=rgb(b);return`rgb(${x.map((v,i)=>Math.round((v+(y[i]-v)*k)*255)).join()})`};
 const isDark=()=>{const c=getComputedStyle(document.documentElement).colorScheme;return c==='dark'||c!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches};
 const hue=()=>PAL[S.set.hue]?S.set.hue:isDark()?'lime':'sunset';
@@ -403,37 +408,40 @@ const ramp=(a,i,st)=>{for(let k=1;k<st.length;k++)if(i<=st[k])return mixH(a[k-1]
 /* Застывший отпечаток для истории */
 const print=i=>{const[c,h]=PAL[hue()];i=Math.max(0,Math.min(1,i));const r=30+i*14;return`<span class="print" style="background:radial-gradient(circle at 50% 56%,${ramp(c,i,[0,.35,.7,1])} 0 ${r}%,${ramp(h,i,[0,.5,1])} ${r+24-i*8}%,transparent 74%)" aria-hidden="true"></span>`};
 const SUN=(()=>{
-const FS=`precision highp float;uniform vec2 R,C;uniform float Z,T,I,A,K,S;uniform vec3 c0,c1,c2,c3,h0,h1,h2,B;
+const FS=`precision highp float;uniform vec2 R,C;uniform float Z,T,I,A,K,S;uniform vec3 M;uniform vec3 c0,c1,c2,c3,h0,h1,h2,B;
 float H(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+1.),f.x),f.y);}
 vec3 core(float i){return i<.35?mix(c0,c1,i/.35):i<.7?mix(c1,c2,(i-.35)/.35):mix(c2,c3,(i-.7)/.3);}
 vec3 halo(float i){return i<.5?mix(h0,h1,i*2.):mix(h1,h2,i*2.-1.);}
 void main(){vec2 p=(gl_FragCoord.xy-C)/Z;
  vec2 q=vec2(N(p*2.+vec2(0,T*.26)),N(p*2.+vec2(5.2,-T*.22)))-.5;
- float r=length(p+q*(.07+.09*I)),w=exp(-A*1.9)*K,ring=exp(-pow((length(p)-A*.62)*7.,2.))*w;
- float Q=S*mix(.27,.37,I)*(1.+(.06-.02*I)*sin(T*.8))*(1.+w*.07),d=r/Q;
+ float r=length(p+q*(.07+.09*I)*mix(.3,1.,M.y)),w=exp(-A*1.9)*K,ring=exp(-pow((length(p)-A*.62)*7.,2.))*w;
+ float Q=S*mix(.27,.37,I)*(1.+M.x*(.06-.02*I)*sin(T*.8))*(1.+w*.07)*mix(1.,.86,M.z),d=r/Q;
  float so=mix(.72,.32,I),a=1.-smoothstep(1.-so,1.+so*.75,d),g=exp(-pow(max(d-.55,0.)*mix(.95,.72,I),2.)*1.35);
  vec2 f=p*2.6+q*(1.+1.2*I);float n1=N(f+vec2(T*.17,-T*.24)),n2=N(f*1.3+vec2(-T*.21,T*.14)+9.);
  vec3 co=mix(core(I),core(max(I-.32,0.)),smoothstep(.35,.8,n1)*.75);co=mix(co,core(min(I+.22,1.)),smoothstep(.45,.85,n2)*.7);co=mix(co,halo(min(I+.3,1.)),smoothstep(.55,.95,n1*n2*1.9)*.3*smoothstep(.35,1.,d));
  vec3 ha=mix(halo(I),halo(max(I-.35,0.)),smoothstep(.3,.8,n2)*.6);
+ float fl=min(M.y,1.);co=mix(mix(core(I),core(max(I-.28,0.)),smoothstep(0.,1.,p.y/Q*.5+.35)*.55),co,fl);ha=mix(halo(I),ha,fl);
+ float v=.5+.5*sin(length(p)*mix(16.,34.,I)-T*1.5);v*=v;g=mix(g,g*mix(.62,1.,v)+v*.24*(.35+I)*smoothstep(1.,1.25,d)*exp(-max(d-1.,0.)*.85),M.z);
  vec3 o=mix(B,ha,clamp(g*mix(.72,.96,I),0.,1.));o=mix(o,co,a);o=mix(o,core(min(I+.25,1.)),clamp(ring*.75,0.,.8));
  o+=(H(gl_FragCoord.xy+fract(T))-.5)*.014;gl_FragColor=vec4(o,1);}`;
 const cv=document.createElement('canvas'),still=matchMedia('(prefers-reduced-motion:reduce)');cv.className='sun';cv.setAttribute('aria-hidden','true');
-let g=null,U={},host=null,i=.3,v=0,T=Math.random()*40,A=9,K=0,vis=true,pt=0,dirty=true,pal=null,bg=null;const o={to:.3,sp:1,hit(k){A=0;K=k;dirty=true}};
+let g=null,U={},host=null,i=.3,v=0,T=Math.random()*40,A=9,K=0,vis=true,pt=0,dirty=true,pal=null,bg=null,mv=null;const o={to:.3,sp:1,hit(k){A=0;K=k;dirty=true}};
 function init(){try{g=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'})}catch{}if(!g)return;const sh=(t,x)=>{const s=g.createShader(t);g.shaderSource(s,x);g.compileShader(s);return s},p=g.createProgram();
  g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,FS));g.bindAttribLocation(p,0,'a');g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS)){g=null;return}
- g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);U={};for(const n of['R','C','Z','T','I','A','K','S','B','c0','c1','c2','c3','h0','h1','h2'])U[n]=g.getUniformLocation(p,n);pal=null;dirty=true}
+ g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);U={};for(const n of['R','C','Z','T','I','A','K','S','M','B','c0','c1','c2','c3','h0','h1','h2'])U[n]=g.getUniformLocation(p,n);pal=null;dirty=true}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();g=null;host?.classList.remove('live')});cv.addEventListener('webglcontextrestored',()=>{init();if(g)host?.classList.add('live')});
 new IntersectionObserver(e=>vis=e.at(-1).isIntersecting).observe(cv);
 function colors(){const d=isDark(),k=hue()+d;if(k===pal)return;pal=k;dirty=true;const[c,h]=PAL[hue()];bg=rgb(d?'#121814':'#f5f0fb');c.forEach((x,j)=>g.uniform3fv(U['c'+j],rgb(x)));h.forEach((x,j)=>g.uniform3fv(U['h'+j],d?rgb(x).map((y,q)=>y*(hue()==='lime'?[.5,.6,.24][q]:.6)):rgb(x)));g.uniform3fv(U.B,bg)}
 function draw(dt){const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const k=Math.min(.75,640/W),w=Math.round(W*k),h=Math.round(H*k);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;dirty=true}
- if(still.matches){if(Math.abs(o.to-i)>.002)dirty=true;i=o.to;A=9;if(!dirty)return}else{v+=((o.to-i)*38-v*8.5)*dt;i+=v*dt;T+=dt*(.75+Math.max(0,i)*1.05)*o.sp;A+=dt}
- dirty=false;const orb=host.querySelector('.orbit'),big=W>620;let cx=big?.75:.64,cy=big?.6:.58,Zz=Math.min(W,big?640:430),sc=1.1;if(orb){const a=cv.getBoundingClientRect(),b=orb.getBoundingClientRect();cx=.5;cy=(b.top+b.height/2-a.top)/a.height;Zz=Math.min(W,430);sc=1}else if(host.dataset.sun==='low'&&!big)cy=.7;
- g.viewport(0,0,w,h);g.uniform2f(U.R,w,h);g.uniform2f(U.C,w*cx,h*(1-cy));g.uniform1f(U.Z,Zz*k);g.uniform1f(U.T,T);g.uniform1f(U.I,Math.max(0,Math.min(1,i)));g.uniform1f(U.A,A);g.uniform1f(U.K,K);g.uniform1f(U.S,sc);g.drawArrays(g.TRIANGLES,0,3)}
+ if(still.matches){if(Math.abs(o.to-i)>.002)dirty=true;i=o.to;A=9}else{v+=((o.to-i)*38-v*8.5)*dt;i+=v*dt;T+=dt*(.75+Math.max(0,i)*1.05)*o.sp;A+=dt}
+ const mt=MOV[S.set.mov]||MOV.both;if(!mv||still.matches){if(mv&&mt.some((x,j)=>x!==mv[j]))dirty=true;mv=[...mt]}else mv=mv.map((x,j)=>x+(mt[j]-x)*Math.min(1,dt*3.5));
+ if(still.matches&&!dirty)return;dirty=false;const orb=host.querySelector('.orbit'),big=W>620;let cx=big?.75:.64,cy=big?.6:.58,Zz=Math.min(W,big?640:430),sc=1.1;if(orb){const a=cv.getBoundingClientRect(),b=orb.getBoundingClientRect();cx=.5;cy=(b.top+b.height/2-a.top)/a.height;Zz=Math.min(W,430);sc=1}else if(host.dataset.sun==='pv'){cx=cy=.5;Zz=H*1.22;sc=1}else if(host.dataset.sun==='low'&&!big)cy=.7;
+ g.viewport(0,0,w,h);g.uniform2f(U.R,w,h);g.uniform2f(U.C,w*cx,h*(1-cy));g.uniform1f(U.Z,Zz*k);g.uniform1f(U.T,T);g.uniform1f(U.I,Math.max(0,Math.min(1,i)));g.uniform1f(U.A,A);g.uniform1f(U.K,K);g.uniform1f(U.S,sc);g.uniform3fv(U.M,mv);g.drawArrays(g.TRIANGLES,0,3)}
 let raf=0;function loop(t){raf=0;if(!host||!g&&!cv.isConnected)return;raf=requestAnimationFrame(loop);const dt=(t-pt)/1000;/* в покое 30 кадров в секунду, при касании 60 */if(dt<(A<1.4||Math.abs(v)>.04?.014:.03))return;pt=t;if(g&&vis&&!document.hidden)draw(Math.min(.05,dt))}
 /* Вызывается после каждой отрисовки экрана */
 o.mount=el=>{if(!el){host=null;return}if(!g&&!Object.keys(U).length)init();const nw=host?.dataset?.sun!==el.dataset.sun;host=el;if(!g)return;el.prepend(cv);el.classList.add('live');vis=true;colors();dirty=true;if(nw&&still.matches)i=o.to;draw(0.001);if(!raf)raf=requestAnimationFrame(loop)};
-o.theme=()=>{if(g&&host)colors()};o.state=()=>({i,to:o.to,gl:!!g});return o})();
+o.theme=()=>{if(g&&host)colors()};o.state=()=>({mv,i,to:o.to,gl:!!g});return o})();
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{SUN.theme();if(ui.tab==='history')render()});
 /* Насыщенность текущего подхода: 0,35 — как в прошлый раз, 1 — новый рекорд */
 function heat(e,s,L){if(!s)return .3;const f=TYPES[e.type].f,m=TYPES[e.type].main,cl=x=>Math.max(.04,Math.min(1,x));
@@ -445,6 +453,7 @@ const heatL=l=>memo('h'+l.id,()=>{const same=S.log.filter(x=>x.start<l.start&&(l
 let touched=0;
 function sunState(){const c=S.cur;if(ui.tab==='train'&&c&&c.items.length){const it=c.items[c.xi],s=it?.sets[c.si],h=s?heat(exo(it.ex),s,last(it.ex,c.start,c.id)):.3;
   if(c.re&&Date.now()-touched>4000){const k=1-Math.max(0,Math.min(1,(c.re-Date.now())/((c.rt||60)*1000)));SUN.to=.05+(h-.05)*k**3;SUN.sp=.5+.5*k}else{SUN.to=h;SUN.sp=1}
+ }else if(ui.tab==='data'){SUN.to=ui.rec?1:.35;SUN.sp=1
  }else{const n=S.log.filter(l=>l.start>=wk(Date.now())).length;SUN.to=S.log.length?.14+.86*Math.min(1,n/S.set.goal)**1.15:.4;SUN.sp=1}}
 /* ───────── Графики ───────── */
 let charts=[],CI=0;
@@ -588,7 +597,9 @@ function vLog(l){const p=prs(l);return`<div class="w gap safe"><div class="row s
  <div class="cols">${l.items.map((i,ii)=>{const e=exo(i.ex);return`<section class="card" style="gap:4px"><div class="row sp"><h2>${esc(e.name)}</h2><button class="link sm" data-a="exo" data-v="${esc(i.ex)}">График</button></div><div>${i.sets.filter(s=>s.done).map(s=>`<div class="li" style="min-height:46px;padding:6px 0"><span class="n grow">${esc(sv(e,s))}</span><span class="sm mute">${[s.k!=='n'?KIND[s.k]:'',s.e?'RPE '+nf(s.e):''].filter(Boolean).join(', ')}</span>${prOf(l,ii,i.sets.indexOf(s))?'<span class="pill a">Рекорд</span>':''}</div>`).join('')}</div>${i.note?`<p class="sm mute">${esc(i.note)}</p>`:''}</section>`}).join('')}</div></div>`}
 function vData(){const t=S.set,b=t.backup,tg=(k,l,s)=>`<button class="li" data-a="tog" data-v="${k}" aria-pressed="${t[k]}"><span class="grow"><b>${l}</b><span class="sm mute">${s}</span></span><span class="ck ${t[k]?'d':''}">${I.check}</span></button>`;
  return`<div class="w gap safe"><h1 style="padding:0 4px 4px">Настройки</h1><div class="cols"><section class="card"><h2>Тренировка</h2><div>${tg('auto','Таймер отдыха','Запускается сам после подхода')}${tg('snd','Сигнал','Звук и вибрация в конце отдыха')}</div><label class="l">Отдых без программы<input class="f" id="s-rest" data-in="rest" inputmode="decimal" value="${dur(t.rest)}"></label><label class="l">Тренировок в неделю, цель<input class="f" id="s-goal" data-in="goal" inputmode="numeric" value="${t.goal}"></label><label class="l">Вес грифа, кг<input class="f" id="s-bar" data-in="bar" inputmode="decimal" value="${nf(t.bar,2)}"></label><div class="stack" style="gap:8px"><span class="sm">Блины в твоём зале</span><div class="chips">${[25,20,15,10,5,2.5,1.25].map(p=>`<button class="chip" data-a="plate" data-v="${p}" aria-pressed="${t.plates.includes(p)}">${nf(p,2)}</button>`).join('')}</div></div></section>
- <div class="stack" style="gap:14px">${installCard()}<section class="card"><h2>Оформление</h2>${seg('look',t.look,[['auto','Как в системе'],['light','Светлое'],['dark','Тёмное']])}<h3 style="padding-top:6px">Цвет градиента</h3>${seg('hue',t.hue,[['auto','По теме'],['sunset','Закат'],['lime','Лайм'],['aurora','Аврора']])}<p class="sm mute">Солнце показывает нагрузку: спокойное, если вес как в прошлый раз, плотное и яркое ближе к рекорду. На «Сегодня» оно растёт с каждой тренировкой недели, а в истории у каждой тренировки свой отпечаток.</p></section><section class="card tint"><h2>Данные</h2><p>Всё хранится только в этом браузере на этом устройстве. Если очистить данные браузера, записи исчезнут, поэтому время от времени сохраняй копию. Через неё же переносятся данные на другое устройство.</p><p class="mute sm">${b?`Последняя копия: ${ago(b)}.`:'Копий пока не было.'} Записано тренировок: ${S.log.length}.</p><div class="row wrap" style="gap:8px">${btn('backup','','Сохранить копию','p')}${btn('copyb','','Скопировать текстом')}${btn('import','','Загрузить из файла')}${btn('paste','','Вставить текст')}${btn('csv','','Таблица CSV')}${btn('demo','','Пример с данными')}</div><button class="link" data-a="wipe" style="justify-self:start">Удалить все данные</button></section></div></div></div>`}
+ <div class="stack" style="gap:14px">${installCard()}<section class="card wrapseg"><h2>Оформление</h2>${seg('look',t.look,[['auto','Как в системе'],['light','Светлое'],['dark','Тёмное']])}<h3 style="padding-top:6px">Цвет градиента</h3>${seg('hue',t.hue,[['auto','По теме'],['sunset','Закат'],['lime','Лайм'],['aurora','Аврора']])}<h3 style="padding-top:6px">Анимация</h3>${seg('mov',t.mov,[['both','Дыхание и поток'],['breath','Дыхание'],['flow','Поток'],['wave','Волны']])}
+  <button class="pv" data-sun="pv" data-a="pv" aria-label="Пример анимации: ${ui.rec?'рекорд':'вес как в прошлый раз'}. Нажми, чтобы сменить"><span class="glass">${ui.rec?'Рекорд':'Вес как в прошлый раз'}</span></button>
+  <p class="sm mute">${{both:'Солнце дышит, а краски внутри перетекают.',breath:'Солнце медленно расширяется и сжимается, самый спокойный вариант.',flow:'Размер почти не меняется, краски текут, как тёплая жидкость.',wave:'От солнца расходятся круги: чем больше вес, тем они чаще и ярче.'}[t.mov]} Нажми на пример, чтобы увидеть, как оно меняется к рекорду.${matchMedia('(prefers-reduced-motion:reduce)').matches?' Сейчас в системе включено уменьшение движения, поэтому солнце стоит на месте.':''}</p><p class="sm mute">Солнце показывает нагрузку: спокойное, если вес как в прошлый раз, плотное и яркое ближе к рекорду. На «Сегодня» оно растёт с каждой тренировкой недели, а в истории у каждой тренировки свой отпечаток.</p></section><section class="card tint"><h2>Данные</h2><p>Всё хранится только в этом браузере на этом устройстве. Если очистить данные браузера, записи исчезнут, поэтому время от времени сохраняй копию. Через неё же переносятся данные на другое устройство.</p><p class="mute sm">${b?`Последняя копия: ${ago(b)}.`:'Копий пока не было.'} Записано тренировок: ${S.log.length}.</p><div class="row wrap" style="gap:8px">${btn('backup','','Сохранить копию','p')}${btn('copyb','','Скопировать текстом')}${btn('import','','Загрузить из файла')}${btn('paste','','Вставить текст')}${btn('csv','','Таблица CSV')}${btn('demo','','Пример с данными')}</div><button class="link" data-a="wipe" style="justify-self:start">Удалить все данные</button></section></div></div></div>`}
 /* ───────── Отрисовка ───────── */
 const TABS=[['train','Сегодня'],['programs','Программы'],['progress','Прогресс'],['history','История'],['data','Настройки']];
 function drawDemo(){const x=demo?['Это пример с выдуманными данными. Твои записи не затронуты.','undemo','Закрыть пример']:saveBad?['Браузер не даёт сохранять данные. Сохрани копию, прежде чем закрыть страницу.','backup','Сохранить копию']:null;$('#demo').innerHTML=x?`<div class="demo"><div class="in"><span>${x[0]}</span><button class="link" data-a="${x[1]}">${x[2]}</button></div></div>`:''}
@@ -659,7 +670,7 @@ function setVal(k,v){const c=S.cur,it=c.items[c.xi],s=it.sets[c.si],o=s[k];s[k]=
 function check(e,s){for(const k of TYPES[e.type].f){if(e.type==='bw'&&k==='w')continue;if(e.type==='dt'?!(s.d>0||s.t>0):!(s[k]>0))return k}return null}
 const A={
  tab:v=>go(v),close,undo(){if(undoR===rev&&undoS){S=norm(JSON.parse(undoS));reindex();save();render()}$('#toast').style.display='none'},
- demo(){if(S.cur)awake(false);const{look,hue:hu}=S.set;demo=true;S=demoState();S.set.look=look;S.set.hue=hu;undoS=null;$('#toast').style.display='none';reindex();close();go('progress',{per:91,sub:'over'})},
+ demo(){if(S.cur)awake(false);const{look,hue:hu,mov}=S.set;demo=true;S=demoState();S.set.look=look;S.set.hue=hu;S.set.mov=mov;undoS=null;$('#toast').style.display='none';reindex();close();go('progress',{per:91,sub:'over'})},
  async undemo(){demo=false;undoS=null;await load();reindex();go('train')},
  start(v){const p=S.prog.find(p=>p.days.some(d=>d.id===v)),d=p.days.find(d=>d.id===v);if(!d.items.length){toast('В этом дне нет упражнений');return go('programs',{prog:p.id})}audio();begin({name:d.name,prog:p.id,day:d.id,items:d.items.map(i=>item(i.ex,{sets:i.sets,lo:i.lo,hi:i.hi,rest:i.rest},null))})},
  empty(){audio();begin({})},
@@ -721,7 +732,7 @@ const A={
  delex(v){if(S.log.concat(S.cur||[]).some(l=>l.items.some(i=>i.ex===v))||S.prog.some(p=>p.days.some(d=>d.items.some(i=>i.ex===v))))return toast('Упражнение уже используется, поэтому удалить его нельзя');close();undoable('Упражнение удалено',()=>S.ex=S.ex.filter(e=>e.id!==v))},
  exo(v){close();go('progress',{sub:'ex',ex:v,met:null})},
  async install(){const i=inst;inst=null;if(i){await i.prompt();render()}},
- sub(v){if(ui.tab!=='progress')return go('progress',{sub:v});ui.sub=v;render()},look:v=>ch1(()=>S.set.look=v),hue:v=>ch1(()=>S.set.hue=v),met(v){ui.met=v;render()},
+ sub(v){if(ui.tab!=='progress')return go('progress',{sub:v});ui.sub=v;render()},look:v=>ch1(()=>S.set.look=v),hue:v=>ch1(()=>S.set.hue=v),mov:v=>ch1(()=>S.set.mov=v),pv(){ui.rec=!ui.rec;render();SUN.hit(1)},met(v){ui.met=v;render()},
  addbw(){const w=num($('#bw').value);if(!(w>20&&w<400)){$('#bw').focus();return toast('Введи вес в килограммах')}const x=$('#bwd').value,t=x?+new Date(x+'T12:00'):Date.now();ch1(()=>{S.body=S.body.filter(b=>day0(b.t)!==day0(t)).concat({t,w}).sort((a,b)=>a.t-b.t)});toast('Вес записан')},
  rmbw(v){undoable('Запись удалена',()=>S.body=S.body.filter(b=>b.t!==+v))},
  /* данные */
