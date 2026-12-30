@@ -1,0 +1,10 @@
+dist
+dist-claude
+coverage
+node_modules
+test-results
+playwright-report
+public
+package-lock.json
+prettier-ignore.txt
+src/domain/catalog/exercises.ts

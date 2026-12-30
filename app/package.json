@@ -1,0 +1,36 @@
+{
+  "name": "gym-track",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GYM: дневник силовых тренировок",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/service-worker.mjs",
+    "build:claude": "vite build --mode claude",
+    "release": "npm run build && node scripts/release.mjs",
+    "check:release": "npm run build && node scripts/release.mjs --check",
+    "icons": "node scripts/icons.mjs",
+    "types": "tsc --noEmit",
+    "lint": "eslint . && prettier --ignore-path prettier-ignore.txt --check . && node scripts/architecture.mjs",
+    "format": "prettier --ignore-path prettier-ignore.txt --write .",
+    "test": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "check": "npm run types && npm run lint && npm test && npm run check:release && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "5.1.2"
+  }
+}

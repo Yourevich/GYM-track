@@ -1,0 +1,59 @@
+/* история лентой */
+.tl {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  width: 100%;
+  text-align: left;
+}
+.tl > span:first-child {
+  padding-top: 15px;
+  display: grid;
+  font-size: 14px;
+  color: var(--mute);
+}
+.tl > span b {
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.tl .card {
+  padding: 16px 18px;
+  border-radius: 26px;
+  gap: 10px;
+}
+.tl .n {
+  font-size: 20px;
+}
+.tl .row.wrap {
+  gap: 6px;
+}
+.history-title {
+  padding: 0 0 4px 4px;
+}
+.history-title .b {
+  padding-left: 14px;
+}
+.month {
+  gap: 10px;
+}
+.month > .row {
+  padding: 6px 4px 0;
+}
+.records .what {
+  white-space: normal;
+}
+.records .n {
+  font-size: 22px;
+  align-self: center;
+}
+.card.done {
+  gap: 4px;
+}
+.card.done .li {
+  min-height: 46px;
+  padding: 6px 0;
+}

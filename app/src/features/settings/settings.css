@@ -1,0 +1,37 @@
+.wrapseg .seg {
+  flex-wrap: wrap;
+}
+.pv {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 200px;
+  border-radius: 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  background: radial-gradient(circle at 50% 50%, var(--sun) 0 60px, var(--halo) 90px, transparent 150px);
+}
+.pv .glass {
+  padding: 7px 15px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.plates-list {
+  gap: 8px;
+}
+.wrapseg h3 {
+  padding-top: 6px;
+}
+.card > [data-a='wipe'] {
+  justify-self: start;
+}
+.copy {
+  min-height: 200px;
+}
+.paste {
+  min-height: 180px;
+}

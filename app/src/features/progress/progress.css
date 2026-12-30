@@ -1,0 +1,82 @@
+/* аналитика */
+.kpi {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 760px) {
+  .kpi {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.kpi .n {
+  font-size: clamp(34px, 4.4vw, 48px);
+  display: block;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+.multi {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+}
+@media (min-width: 760px) {
+  .multi {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.multi button {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 16px;
+  align-content: space-between;
+  text-align: left;
+}
+.multi b {
+  line-height: 1.25;
+}
+.progress-title {
+  padding: 0 4px;
+}
+.progress-tabs {
+  padding-bottom: 6px;
+  gap: 8px;
+}
+.period {
+  width: auto;
+}
+.exercise {
+  max-width: 460px;
+  font-weight: 500;
+}
+.kpi .tile {
+  min-height: 138px;
+}
+.multi .row {
+  gap: 0 8px;
+}
+.multi .n {
+  font-size: 25px;
+}
+.card .result {
+  font-size: clamp(44px, 8vw, 64px);
+  display: block;
+  padding-top: 4px;
+}
+.card .weight {
+  font-size: 52px;
+}
+.li.record .grow {
+  gap: 4px;
+  justify-items: start;
+}
+.li.record .value {
+  text-align: right;
+}
+.li.record .n {
+  font-size: 25px;
+  display: block;
+}
