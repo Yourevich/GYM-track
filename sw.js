@@ -1,7 +1,36 @@
 /* Страница берётся из сети, а без интернета из кеша. Записи тренировок здесь не хранятся. */
-const V='gym-9ef2f1fe',FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','inter-tight-cyrillic-wght-normal.woff2','inter-tight-latin-wght-normal.woff2'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gym-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
- if(r.mode==='navigate')e.respondWith(fetch(r).then(x=>{if(x.ok){const c=x.clone();e.waitUntil(caches.open(V).then(k=>k.put('./',c)))}return x}).catch(()=>caches.match('./')));
- else e.respondWith(caches.match(r).then(x=>x||fetch(r)))});
+const CACHE = 'gym-1d3da381';
+const FILES = ["./","manifest.webmanifest","icon-192.png","icon-512.png","icon-180.png","inter-tight-cyrillic-wght-normal.woff2","inter-tight-latin-wght-normal.woff2"];
+
+self.addEventListener('install', (event) => {
+  const save = caches.open(CACHE).then((cache) => cache.addAll(FILES));
+  event.waitUntil(save.then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (event) => {
+  const clean = caches
+    .keys()
+    .then((keys) => keys.filter((key) => key.startsWith('gym-') && key !== CACHE))
+    .then((old) => Promise.all(old.map((key) => caches.delete(key))));
+  event.waitUntil(clean.then(() => self.clients.claim()));
+});
+
+async function page(event) {
+  try {
+    const response = await fetch(event.request);
+    if (response.ok) {
+      const copy = response.clone();
+      event.waitUntil(caches.open(CACHE).then((cache) => cache.put('./', copy)));
+    }
+    return response;
+  } catch {
+    return caches.match('./');
+  }
+}
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+  if (request.mode === 'navigate') event.respondWith(page(event));
+  else event.respondWith(caches.match(request).then((saved) => saved ?? fetch(request)));
+});
