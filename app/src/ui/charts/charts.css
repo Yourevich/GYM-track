@@ -1,0 +1,49 @@
+.chart {
+  width: 100%;
+  position: relative;
+}
+.chart svg {
+  width: 100%;
+  overflow: visible;
+}
+.chart text {
+  font:
+    13px 'Inter Tight',
+    system-ui,
+    sans-serif;
+  fill: var(--mute);
+}
+.chart text.v {
+  fill: var(--ink);
+  font-weight: 500;
+  font-size: 14px;
+}
+.mb {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  font-size: 15px;
+}
+.mb .tr {
+  display: flex;
+  gap: clamp(1.5px, 0.6vw, 3px);
+  height: 20px;
+}
+.mb i {
+  flex: 1;
+  border-radius: 3px;
+  background: var(--soft);
+}
+.mb .z {
+  background: light-dark(#d8dbe1, #ffffff33);
+}
+.mb .o {
+  background: var(--ac);
+}
+.mb .n {
+  font-size: 18px;
+  text-align: right;
+  letter-spacing: -0.02em;
+}

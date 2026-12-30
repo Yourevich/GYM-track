@@ -1,0 +1,58 @@
+/* конструктор */
+.it {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.it .nums {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.it .f {
+  padding: 8px;
+  text-align: center;
+}
+.it label.l {
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 400;
+}
+.it input {
+  color: var(--ink);
+  font-weight: 500;
+}
+.title {
+  border: 0;
+  background: none;
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  padding: 6px 0;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+}
+.title.xl {
+  font-size: clamp(32px, 5vw, 46px);
+}
+.ed {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 1000px) {
+  .ed {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+  }
+}
+.it .head {
+  gap: 0;
+}
+.card.day {
+  gap: 4px;
+}
+.card.day .foot {
+  padding-top: 12px;
+}
