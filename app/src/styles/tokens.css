@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ebecee, #0c100e);
+  --card: light-dark(#ffffffd9, #ffffff12);
+  --solid: light-dark(#fff, #181d1a);
+  --soft: light-dark(#eff0f2, #ffffff14);
+  --tint: light-dark(#d9e3f3, #1a2622);
+  --line: light-dark(#0f101117, #ffffff1c);
+  --ink: light-dark(#0f1011, #f2f5f1);
+  --mute: light-dark(#5b5f66, #a0aaa3);
+  --ac: light-dark(#f2611d, #d5ee4e);
+  --ac2: light-dark(#ff9558, #eefb9a);
+  --on: light-dark(#160a04, #11150a);
+  --halo: light-dark(#c7b0ff, #6f9a2c);
+  --sun: light-dark(#f2611d, #8ba32b);
+  --pale: light-dark(#f8c9ae, #48551f);
+  --btn: light-dark(#0f1011, #f2f5f1);
+  --onb: light-dark(#fff, #0c100e);
+  --glass: light-dark(#ffffff8c, #1b221e8c);
+  --edge: light-dark(#ffffffe6, #ffffff3d);
+  --shade: light-dark(#1c233a1f, #00000073);
+  --h1: light-dark(#fbdccb, #2b3518);
+  --h2: light-dark(#f9b48f, #5d6f26);
+  --h3: light-dark(#f58a55, #9bb038);
+  --h4: light-dark(#f2611d, #d5ee4e);
+  --p1: light-dark(#54575e, #b9c0bb);
+  --p2: light-dark(#25272b, #6b736d);
+  --p3: light-dark(#0e0f11, #363c38);
+  --foot: calc(92px + env(safe-area-inset-bottom, 0px));
+}
+:root[data-hue='sunset'] {
+  --ac: #f2611d;
+  --on: #160a04;
+  --halo: light-dark(#c7b0ff, #8d6fd6);
+  --sun: light-dark(#f2611d, #c9511a);
+  --pale: light-dark(#f8c9ae, #6b3417);
+  --h1: light-dark(#fbdccb, #3a2115);
+  --h2: light-dark(#f9b48f, #7a3b1a);
+  --h3: light-dark(#f58a55, #bb5120);
+  --h4: #f2611d;
+}
+:root[data-hue='lime'] {
+  --ac: light-dark(#9dbb1c, #d5ee4e);
+  --on: #11150a;
+  --halo: light-dark(#cfe58a, #6f9a2c);
+  --sun: light-dark(#b5d233, #8ba32b);
+  --pale: light-dark(#dde9ae, #48551f);
+  --h1: light-dark(#ebf2cd, #2b3518);
+  --h2: light-dark(#d3e294, #5d6f26);
+  --h3: light-dark(#b8cf52, #9bb038);
+  --h4: light-dark(#9dbb1c, #d5ee4e);
+}
+:root[data-hue='aurora'] {
+  --ac: light-dark(#9c6cf2, #b894ff);
+  --on: #120a1f;
+  --halo: light-dark(#ffb3dc, #8a4f8f);
+  --sun: light-dark(#a47bf5, #7a55c9);
+  --pale: light-dark(#dccdfb, #46346e);
+  --h1: light-dark(#ece4fd, #2a2140);
+  --h2: light-dark(#d3c0fa, #54408a);
+  --h3: light-dark(#b594f6, #8a68d0);
+  --h4: light-dark(#9c6cf2, #b894ff);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+:root[data-look='light'] {
+  color-scheme: light;
+}
+:root[data-look='dark'] {
+  color-scheme: dark;
+}
