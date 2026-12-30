@@ -35,7 +35,8 @@ export function columnChart(columns: readonly Column[], format: (v: number) => s
       const last = i === columns.length - 1;
       if (c.value > 0) {
         const fill = last ? 'var(--ac)' : 'var(--pale)';
-        svg += `<rect x="${x}" y="${y(c.value)}" width="${bar}" height="${h}"`;
+        svg += `<rect class="bar" style="--i:${i / columns.length}"`;
+        svg += ` x="${x}" y="${y(c.value)}" width="${bar}" height="${h}"`;
         svg += ` rx="${Math.min(bar, h) / 2}" fill="${fill}"/>`;
       }
       const half = textWidth(c.label) / 2;

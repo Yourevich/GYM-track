@@ -5,7 +5,7 @@ import { FRAGMENT, VERTEX } from './shader';
    поэтому перерисовка экрана не сбивает движение. */
 
 const UNIFORMS = [
-  ...['R', 'C', 'Z', 'T', 'I', 'A', 'K', 'S', 'M', 'B'],
+  ...['R', 'C', 'Z', 'T', 'I', 'A', 'K', 'S', 'E', 'M', 'B'],
   ...['c0', 'c1', 'c2', 'c3', 'h0', 'h1', 'h2'],
 ] as const;
 
@@ -103,6 +103,12 @@ function setColors(context: WebGLRenderingContext): void {
   send('B', toRgb(dark ? '#121814' : '#f5f0fb'));
 }
 
+/* Экран перед стартом: солнце движется заметнее, чтобы звать на тренировку. На самой тренировке движение
+   спокойнее и отвечает на вес */
+const LIVELY = new Set(['today', 'low']);
+const LIVELY_PACE = 1.7;
+const lively = (): boolean => LIVELY.has(host?.dataset.sun ?? '');
+
 /* Насыщенность движется как на пружине */
 function advance(dt: number): void {
   const wanted = currentMotion();
@@ -116,7 +122,7 @@ function advance(dt: number): void {
   }
   velocity += ((target - heat) * 38 - velocity * 8.5) * dt;
   heat += velocity * dt;
-  time += dt * (0.75 + Math.max(0, heat) * 1.05) * speed;
+  time += dt * (0.75 + Math.max(0, heat) * 1.05) * speed * (lively() ? LIVELY_PACE : 1);
   waveAge += dt;
   motion = motion ? motion.map((x, i) => x + ((wanted[i] ?? 0) - x) * Math.min(1, dt * 3.5)) : [...wanted];
 }
@@ -139,7 +145,11 @@ function placeIn(block: HTMLElement, width: number, height: number): Place {
   }
   if (block.dataset.sun === 'pv') return { x: 0.5, y: 0.5, size: height * 1.22, scale: 1 };
   const y = wide ? 0.6 : block.dataset.sun === 'low' ? 0.7 : 0.58;
-  return { x: wide ? 0.75 : 0.64, y, size: Math.min(width, wide ? 640 : 430), scale: 1.1 };
+  const size = Math.min(width, wide ? 640 : 430);
+  /* Солнце плывёт по неровной петле и больше уходит вниз, чтобы не светить под текстом */
+  const drift = lively() ? size * 0.11 : 0;
+  const x = (wide ? 0.75 : 0.64) + (drift * Math.sin(time * 0.31)) / width;
+  return { x, y: y + (drift * (0.7 + 0.5 * Math.sin(time * 0.43 + 1))) / height, size, scale: 1.1 };
 }
 
 function draw(dt: number): void {
@@ -168,6 +178,7 @@ function draw(dt: number): void {
   set('A', waveAge);
   set('K', waveForce);
   set('S', place.scale);
+  set('E', lively() ? 1 : 0);
   gl.uniform3fv(uniforms.M ?? null, motion ?? [1, 1, 0]);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }

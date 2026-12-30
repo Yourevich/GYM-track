@@ -1,5 +1,5 @@
 /* Страница берётся из сети, а без интернета из кеша. Записи тренировок здесь не хранятся. */
-const CACHE = 'gym-1d3da381';
+const CACHE = 'gym-0e40f164';
 const FILES = ["./","manifest.webmanifest","icon-192.png","icon-512.png","icon-180.png","inter-tight-cyrillic-wght-normal.woff2","inter-tight-latin-wght-normal.woff2"];
 
 self.addEventListener('install', (event) => {

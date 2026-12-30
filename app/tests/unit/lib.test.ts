@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { addDays, ago, daysBetween, formatDate, formatDateLong, isoDate, startOfWeek } from '../../src/lib/dates';
+import { countUp } from '../../src/lib/count';
 import { capitalize, duration, kg, minutes, num, plural, setsWord, tons, workouts } from '../../src/lib/format';
 import { esc, html } from '../../src/lib/html';
 import { uid } from '../../src/lib/id';
@@ -110,4 +111,17 @@ it('move меняет соседей и не выходит за край', () =
 });
 it('uid не повторяется', () => {
   expect(new Set(Array.from({ length: 200 }, uid)).size).toBe(200);
+});
+
+describe('countUp', () => {
+  it('в конце даёт исходный текст', () => {
+    for (const text of ['1\u00a0234', '12,4 т', '1 ч 5 мин', '1:05']) expect(countUp(text, 1)).toBe(text);
+  });
+  it('по пути сохраняет вид числа', () => {
+    expect(countUp('12,4 т', 0)).toBe('0 т');
+    expect(countUp('12,4 т', 0.5)).toBe('6,2 т');
+    expect(countUp(num(12000), 0.5)).toBe(num(6000));
+    expect(countUp('1 ч 40 мин', 0.5)).toBe('1 ч 20 мин');
+    expect(countUp('2:10', 0.5)).toBe('1:05');
+  });
 });

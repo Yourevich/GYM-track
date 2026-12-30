@@ -1,0 +1,35 @@
+/* появление показателей: блок ждёт с паузой, пока не попадёт на экран */
+.reveal .chart:not(.h230) svg,
+.reveal .mb .tr {
+  animation: draw 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+}
+.reveal .bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 0.3s);
+}
+.reveal .chart.h230 .v {
+  animation: show 0.3s 0.55s backwards;
+}
+.reveal:not(.play) :is(svg, .tr, .bar, .v) {
+  animation-play-state: paused;
+}
+@keyframes draw {
+  from {
+    clip-path: inset(-12px 100% -12px -12px);
+  }
+  to {
+    clip-path: inset(-12px);
+  }
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
