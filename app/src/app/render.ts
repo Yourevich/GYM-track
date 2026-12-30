@@ -10,6 +10,7 @@ import { store } from '../state/store';
 import { ui, type Tab } from '../state/ui-state';
 import { mountCharts, resetCharts } from '../ui/charts/mount';
 import { icon } from '../ui/icons';
+import { resetReveal, reveal } from '../ui/reveal';
 import { setTheme } from '../ui/sun/palettes';
 import { sun } from '../ui/sun/sun';
 import { hideTip } from '../ui/tooltip';
@@ -59,6 +60,7 @@ export function render(toTop = false): void {
 
   hideTip();
   resetCharts();
+  resetReveal();
   const main = must('#app');
   main.innerHTML = VIEWS[ui.tab]();
   mountCharts();
@@ -73,6 +75,7 @@ export function render(toTop = false): void {
     void main.offsetWidth;
     main.classList.add('in');
     scrollTo(0, 0);
+    if (ui.tab === 'progress' && ui.sub === 'over') reveal(main);
     return;
   }
   const newStrip = $('#strip');

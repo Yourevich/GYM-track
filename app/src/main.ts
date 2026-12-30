@@ -10,6 +10,7 @@ import './ui/sun/sun.css';
 import './features/settings/settings.css';
 import './features/progress/progress.css';
 import './ui/charts/charts.css';
+import './ui/reveal.css';
 import './features/history/history.css';
 import './features/programs/programs.css';
 import './styles/overlays.css';

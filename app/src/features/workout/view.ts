@@ -34,7 +34,7 @@ export function workoutView(c: RO<CurrentWorkout>): string {
       <div class="row sp">
         <div class="workout-title"><h2>${esc(c.name)}</h2><p class="sm mute">${when}${progress}</p></div>
         <div class="row near">${iconButton('wmenu', '', 'more', 'Действия с тренировкой')}
-          ${button('finish', '', c.edit ? 'Сохранить' : 'Завершить', 'p')}</div>
+          ${button('finish', '', c.edit ? 'Сохранить' : 'Завершить тренировку', 'p finish')}</div>
       </div>
       <div class="work">
         <div class="strip" id="strip">${c.items.map((i, k) => tab(i, k, k === c.xi))}

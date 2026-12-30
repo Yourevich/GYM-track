@@ -292,6 +292,18 @@
 }
 .row.near {
   gap: 4px;
+  flex: none;
+}
+/* На телефоне подпись в две строки, чтобы не сжимать название тренировки */
+.b.finish {
+  font-size: 15px;
+  width: min-content;
+}
+@media (min-width: 600px) {
+  .b.finish {
+    width: auto;
+    white-space: nowrap;
+  }
 }
 .plates {
   text-align: center;
